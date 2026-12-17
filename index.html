@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ismael Luna — Urbanista · Geovisualizadores y Evaluación de Política Pública</title>
+  <meta name="description"
+    content="Urbanista (UNAM). Convierto normativa y datos territoriales en geovisualizadores para dar seguimiento y evaluar la política pública en el territorio." />
+  <meta property="og:title" content="Ismael Luna — Urbanista · Geovisualizadores y Evaluación de Política Pública" />
+  <meta property="og:description"
+    content="Convierto normativa y datos territoriales en geovisualizadores para dar seguimiento y evaluar la política pública en el territorio." />
+  <!-- og:image debe ser una URL absoluta. Confirma que coincide con la dirección donde publicas el sitio. -->
+  <meta property="og:image" content="https://ia309745-ops.github.io/Perfil_profesional/perfil.jpg" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0d1113" />
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22 font-family=%22serif%22 font-weight=%22bold%22 fill=%22%232fb7a3%22>IL</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- FONDO: curvas de nivel animadas -->
+  <div class="ambient" aria-hidden="true"></div>
+  <canvas class="topo-bg" id="topoBg" aria-hidden="true"></canvas>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <a href="#inicio" class="nav-logo">IL<span class="dot">.</span></a>
+    <ul class="nav-links">
+      <li><a href="#portafolio">Proyectos</a></li>
+      <li><a href="#sobre-mi">Sobre mí</a></li>
+      <li><a href="#capacidades">Capacidades</a></li>
+      <li class="nav-galeria"><a href="#galeria">Galería</a></li>
+      <li><a href="#publicaciones">Publicaciones</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <button class="theme-toggle" id="themeToggle" aria-label="Cambiar entre tema claro y oscuro">
+      <span class="toggle-icon">◐</span>
+    </button>
+    <div class="scale-bar" aria-hidden="true"><div class="scale-fill" id="scaleFill"></div></div>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">☰</button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <ul>
+      <li><a href="#portafolio"><span class="mm-num mono">01</span>Proyectos</a></li>
+      <li><a href="#sobre-mi"><span class="mm-num mono">02</span>Sobre mí</a></li>
+      <li><a href="#capacidades"><span class="mm-num mono">03</span>Capacidades</a></li>
+      <li class="nav-galeria"><a href="#galeria"><span class="mm-num mono">04</span>Galería</a></li>
+      <li><a href="#publicaciones"><span class="mm-num mono">05</span>Publicaciones</a></li>
+      <li><a href="#contacto"><span class="mm-num mono">06</span>Contacto</a></li>
+    </ul>
+  </div>
+
+  <!-- ROLLO FOTOGRÁFICO (pantallas grandes): fijo a la derecha. Las fotos se editan en fotos.js -->
+  <aside class="photo-rail" aria-label="Galería aérea: fotos con dron">
+    <div class="flow flow--vertical">
+      <div class="flow-track" id="railTrack"></div>
+    </div>
+  </aside>
+
+  <main id="contenido">
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero-grid">
+      <div class="hero-text">
+        <p class="hero-tag mono">Urbanista · UNAM</p>
+        <h1 class="hero-name">Ismael<br /><em>Luna</em></h1>
+        <p class="hero-sub">Convierto la normativa y datos territoriales en <strong>geovisualizadores</strong> para dar
+          <strong>seguimiento y evaluar la política pública</strong> en el territorio.</p>
+        <div class="hero-actions">
+          <a href="#portafolio" class="btn-primary">Ver proyectos</a>
+          <a href="#contacto" class="btn-ghost">Contacto</a>
+          <a href="CV.pdf" target="_blank" class="btn-ghost" download>Descargar CV</a>
+        </div>
+        <!-- PUBLICACIONES CTA -->
+        <a href="#publicaciones" class="pub-cta">
+          <div class="pub-cta-icon" aria-hidden="true">◎</div>
+          <div class="pub-cta-text">
+            <span class="pub-cta-label mono">Publicación reciente</span>
+            <span class="pub-cta-title">Análisis Territorial Inteligente: geoportales para la toma de decisiones en la
+              gestión del espacio público</span>
+          </div>
+          <div class="pub-cta-arrow" aria-hidden="true">→</div>
+        </a>
+      </div>
+      <div class="hero-visual">
+        <div class="photo-frame">
+          <div class="photo-placeholder">
+            <img src="perfil.jpg" alt="Ismael Luna" width="880" height="880" fetchpriority="high" />
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Insignia giratoria: rosa de los vientos -->
+    <a href="#contacto" class="hero-badge" aria-label="Inicia un proyecto: ir a contacto">
+      <svg class="badge-ring" viewBox="0 0 200 200" aria-hidden="true">
+        <defs>
+          <path id="badgeCircle" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" />
+        </defs>
+        <text>
+          <textPath href="#badgeCircle" textLength="485">INICIA UN PROYECTO · GEOVISUALIZADORES · </textPath>
+        </text>
+      </svg>
+      <svg class="badge-compass" viewBox="0 0 40 40" aria-hidden="true">
+        <polygon points="20,3 25,20 20,17 15,20" class="needle-n" />
+        <polygon points="20,37 25,20 20,23 15,20" class="needle-s" />
+        <circle cx="20" cy="20" r="2" />
+      </svg>
+    </a>
+
+    <div class="hero-scroll" aria-hidden="true">
+      <span class="mono">scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- BANDA DE TEXTO EN MOVIMIENTO (decorativa) -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack">
+      <div class="marquee-group"><span class="mq-word">Geovisualizadores</span><span class="mq-sep">✦</span><span class="mq-word mq-word--fill">Normativa territorial</span><span class="mq-sep">✦</span><span class="mq-word">Seguimiento y evaluación</span><span class="mq-sep">✦</span><span class="mq-word mq-word--fill">Política pública</span><span class="mq-sep">✦</span><span class="mq-word">Dron y fotogrametría</span><span class="mq-sep">✦</span></div>
+      <div class="marquee-group"><span class="mq-word">Geovisualizadores</span><span class="mq-sep">✦</span><span class="mq-word mq-word--fill">Normativa territorial</span><span class="mq-sep">✦</span><span class="mq-word">Seguimiento y evaluación</span><span class="mq-sep">✦</span><span class="mq-word mq-word--fill">Política pública</span><span class="mq-sep">✦</span><span class="mq-word">Dron y fotogrametría</span><span class="mq-sep">✦</span></div>
+    </div>
+  </div>
+
+  <!-- PORTAFOLIO -->
+  <section class="section portfolio-section" id="portafolio">
+    <div class="container">
+      <div class="section-label mono">// 01 — Portafolio</div>
+      <h2 class="section-title">Geovisualizadores<br /><em>publicados</em></h2>
+      <p class="section-intro">Herramientas interactivas que integran normativa, indicadores y cartografía para
+        diagnosticar el territorio y apoyar la toma de decisiones públicas.</p>
+
+      <div class="projects-grid">
+        <article class="project-card glow-card">
+          <a class="project-thumb" href="https://seitu.campeche.gob.mx" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <img src="img/proyectos/seotdu.jpg" alt="Portada del Sistema Estatal de Ordenamiento Territorial y Desarrollo Urbano de Campeche" loading="lazy" width="800" height="500" />
+            <span class="thumb-cta mono">Abrir plataforma ↗</span>
+          </a>
+          <div class="project-info">
+            <div class="project-tags"><span class="tag">Ordenamiento territorial</span><span class="tag">Gobierno estatal</span><span class="tag">Campeche</span></div>
+            <h3>SEOTDU — Sistema Estatal de Ordenamiento Territorial</h3>
+            <p>Infraestructura pública digital del Gobierno de Campeche para conocer, planear y dar seguimiento al territorio y sus 13 municipios: geovisor, catálogo de instrumentos de planeación y monitores con indicador y semáforo. <strong>Rol: líder de proyecto.</strong></p>
+            <a href="https://seitu.campeche.gob.mx" target="_blank" rel="noopener" class="btn-card">Ver proyecto →</a>
+          </div>
+        </article>
+        <article class="project-card glow-card">
+          <a class="project-thumb" href="https://ia309745-ops.github.io/normativa-cham-cam/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <img src="img/proyectos/champoton.jpg" alt="Geovisualizador de zonificación secundaria de Champotón" loading="lazy" width="800" height="500" />
+            <span class="thumb-cta mono">Abrir geovisor ↗</span>
+          </a>
+          <div class="project-info">
+            <div class="project-tags"><span class="tag">Normativa</span><span class="tag">Uso de suelo</span><span class="tag">Campeche</span></div>
+            <h3>Zonificación secundaria — Champotón</h3>
+            <p>Geovisualizador de la normativa territorial y el uso de suelo del municipio de Champotón, Campeche, con diagnóstico por predio y superficie. Desarrollado en Encaje Territorial y Urbano.</p>
+            <a href="https://ia309745-ops.github.io/normativa-cham-cam/" target="_blank" rel="noopener" class="btn-card">Ver proyecto →</a>
+          </div>
+        </article>
+        <article class="project-card glow-card">
+          <a class="project-thumb" href="https://manuelemilian0.github.io/iiec/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <img src="img/proyectos/atlas-iiec.jpg" alt="Atlas de Inteligencia Multiescalar del IIEc UNAM" loading="lazy" width="800" height="500" />
+            <span class="thumb-cta mono">Abrir geovisor ↗</span>
+          </a>
+          <div class="project-info">
+            <div class="project-tags"><span class="tag">Atlas</span><span class="tag">Clúster económico</span><span class="tag">UNAM</span></div>
+            <h3>Atlas de Inteligencia Multiescalar — UNAM</h3>
+            <p>Plataforma de geointeligencia sobre redes productivas y armadoras automotrices en México, con escalas global a municipal y marco normativo. Proyecto DGAPA-PAPIIT del IIEc, UNAM, donde participo como investigador y cartógrafo.</p>
+            <a href="https://manuelemilian0.github.io/iiec/" target="_blank" rel="noopener" class="btn-card">Ver proyecto →</a>
+          </div>
+        </article>
+        <article class="project-card glow-card">
+          <a class="project-thumb" href="https://ia309745-ops.github.io/Chenk-/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <img src="img/proyectos/chenku.jpg" alt="Portada del geovisor Recuperación Histórica del Espacio Público Chenkú" loading="lazy" width="800" height="500" />
+            <span class="thumb-cta mono">Abrir geovisor ↗</span>
+          </a>
+          <div class="project-info">
+            <div class="project-tags"><span class="tag">Espacio público</span><span class="tag">Normativa</span><span class="tag">Intervención urbana</span></div>
+            <h3>Chenkú — Recuperación histórica del espacio público</h3>
+            <p>Diagnóstico, normativa y propuesta de intervención urbana para el espacio público de Chenkú, con capas de uso de suelo actual y propuesto.</p>
+            <a href="https://ia309745-ops.github.io/Chenk-/" target="_blank" rel="noopener" class="btn-card">Ver proyecto →</a>
+          </div>
+        </article>
+        <article class="project-card glow-card">
+          <a class="project-thumb" href="https://ia309745-ops.github.io/GeoEspacio-Merida/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <img src="img/proyectos/merida.jpg" alt="Portada del geovisor GeoEspacio Mérida" loading="lazy" width="800" height="500" />
+            <span class="thumb-cta mono">Abrir geovisor ↗</span>
+          </a>
+          <div class="project-info">
+            <div class="project-tags"><span class="tag">Geovisualizador</span><span class="tag">Espacio público</span><span class="tag">Mérida</span></div>
+            <h3>GeoEspacio — Mérida</h3>
+            <p>Diagnóstico y análisis territorial de espacios públicos en Mérida, Yucatán. Cartografía interactiva con datos normativos y propuestas de intervención urbana.</p>
+            <a href="https://ia309745-ops.github.io/GeoEspacio-Merida/" target="_blank" rel="noopener" class="btn-card">Ver proyecto →</a>
+          </div>
+        </article>
+        <article class="project-card glow-card">
+          <div class="project-thumb project-thumb--empty" aria-hidden="true">
+            <span class="thumb-name mono">Sistema Logístico</span>
+          </div>
+          <div class="project-info">
+            <div class="project-tags"><span class="tag">Logística</span><span class="tag">Rutas</span><span class="tag">Dashboard</span></div>
+            <h3>Sistema Logístico — Última milla</h3>
+            <p>Dashboard interactivo de análisis de rutas y redes de distribución, con análisis territorial de última milla.</p>
+            <a href="https://ia309745-ops.github.io/Sistema_log-stico/" target="_blank" rel="noopener" class="btn-card">Ver proyecto →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE MÍ -->
+  <section class="section about" id="sobre-mi">
+    <div class="container">
+      <div class="section-label mono">// 02 — Sobre mí</div>
+      <div class="about-grid">
+        <div class="about-text">
+          <h2 class="section-title">Del dato<br /><em>a la decisión</em></h2>
+          <p>Soy urbanista egresado de la UNAM. Mi trabajo une dos mundos que casi nunca se hablan: la
+            <strong>normativa y la política pública</strong>, y las <strong>herramientas digitales</strong> que permiten
+            verlas en el territorio.</p>
+          <p>Diseño y desarrollo geovisualizadores que integran instrumentos normativos, bases de datos urbanas e
+            indicadores, para que gobiernos y equipos técnicos puedan dar seguimiento a sus intervenciones y evaluar sus
+            resultados en el espacio.</p>
+          <p>Complemento este trabajo con levantamientos aéreos con dron y fotogrametría para el diagnóstico visual del
+            territorio.</p>
+          <div class="cert-chips">
+            <span class="chip">SHCP · Presupuesto basado en Resultados</span>
+            <span class="chip">SHCP · Evaluación del Desempeño de Intervenciones Públicas</span>
+            <span class="chip">SEDATU · Estudios Metropolitanos</span>
+            <span class="chip">INEGI · Mapeo</span>
+            <span class="chip">Premio en Desarrollo Urbano · Taller Integral</span>
+          </div>
+        </div>
+        <div class="about-xp">
+          <div class="group-label mono">Experiencia</div>
+          <div class="xp-card">
+            <div class="xp-dot active"></div>
+            <div class="xp-content">
+              <div class="xp-company">Encaje Territorial y Urbano</div>
+              <div class="xp-role">PM, Analista y Desarrollador SIG</div>
+              <div class="xp-desc">Diagnósticos urbanos, integración de normativa, propuestas de ordenamiento y bases de
+                datos normativas.</div>
+              <div class="xp-time mono">Abr 2025 — Actual</div>
+            </div>
+          </div>
+          <div class="xp-line"></div>
+          <div class="xp-card">
+            <div class="xp-dot active"></div>
+            <div class="xp-content">
+              <div class="xp-company">Instituto de Investigaciones Económicas — UNAM</div>
+              <div class="xp-role">Investigador y Cartógrafo · Proyecto DGAPA-PAPIIT</div>
+              <div class="xp-desc">Bases de datos por clasificación industrial y análisis territorial de clústeres para el
+                Atlas de Armadoras Automotrices.</div>
+              <div class="xp-time mono">2025 — Actual</div>
+            </div>
+          </div>
+          <div class="xp-line"></div>
+          <div class="xp-card">
+            <div class="xp-dot"></div>
+            <div class="xp-content">
+              <div class="xp-company">Instituto de Investigaciones Económicas — UNAM</div>
+              <div class="xp-role">Cartógrafo · Becario</div>
+              <div class="xp-time mono">Oct 2024 — Ene 2025</div>
+            </div>
+          </div>
+
+          <div class="group-label mono edu-label">Formación</div>
+          <div class="xp-card">
+            <div class="xp-dot edu"></div>
+            <div class="xp-content">
+              <div class="xp-company">Licenciatura en Urbanismo</div>
+              <div class="xp-role">Universidad Nacional Autónoma de México</div>
+              <div class="xp-time mono">Egresado</div>
+            </div>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat"><span class="stat-num">6</span><span class="stat-label">Geovisualizadores</span></div>
+            <div class="stat-divider"></div>
+            <div class="stat"><span class="stat-num">4</span><span class="stat-label">Certificaciones</span></div>
+            <div class="stat-divider"></div>
+            <div class="stat"><span class="stat-num">UNAM</span><span class="stat-label">Investigador</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAPACIDADES -->
+  <section class="section skills-section" id="capacidades">
+    <div class="container">
+      <div class="section-label mono">// 03 — Capacidades</div>
+      <h2 class="section-title">Qué<br /><em>hago</em></h2>
+
+      <div class="cap-grid">
+        <div class="cap-card cap-card--main">
+          <div class="cap-num mono">01</div>
+          <h3>Geovisualizadores web</h3>
+          <p>Diseño y desarrollo de mapas interactivos y geoportales que reúnen normativa, indicadores y cartografía en
+            una sola herramienta de consulta.</p>
+          <div class="cap-tools"><span>QGIS</span><span>HTML5</span><span>CSS3</span><span>JavaScript</span></div>
+        </div>
+        <div class="cap-card cap-card--main cap-card--eval">
+          <div class="cap-num mono">02</div>
+          <h3>Seguimiento y evaluación de política pública</h3>
+          <p>Indicadores territoriales para monitorear intervenciones públicas, con enfoque de Presupuesto basado en
+            Resultados y evaluación del desempeño.</p>
+          <div class="cap-tools"><span>PbR · SHCP</span><span>Evaluación del desempeño</span><span>Excel</span></div>
+        </div>
+        <div class="cap-card">
+          <div class="cap-num mono">03</div>
+          <h3>Normativa y análisis territorial</h3>
+          <p>Integración de instrumentos normativos y uso de suelo, diagnósticos urbanos, bases de datos y análisis
+            espacial.</p>
+          <div class="cap-tools"><span>QGIS</span><span>ArcGIS</span><span>GeoDa</span></div>
+        </div>
+        <div class="cap-card">
+          <div class="cap-num mono">04</div>
+          <h3>Dron y fotogrametría</h3>
+          <p>Levantamientos aéreos, ortomosaicos, modelado 3D y diagnóstico visual del territorio.</p>
+          <div class="cap-tools"><span>Agisoft Metashape</span><span>Composite Editor</span><span>ProCreate</span></div>
+        </div>
+      </div>
+
+      <!-- GRÁFICA: dominio de software. Los datos se editan en software.js -->
+      <div class="sw-panel">
+        <div class="sw-head">
+          <div>
+            <h3 class="sw-title">Dominio de software</h3>
+            <p class="sw-sub">Porcentaje de operación por herramienta, según el nivel indicado en el CV.</p>
+          </div>
+          <div class="sw-filters" id="swFilters" role="group" aria-label="Filtrar por categoría"></div>
+        </div>
+        <div class="sw-chart" id="swChart">
+          <div class="sw-axis" aria-hidden="true">
+            <span style="--x:0%">0</span><span style="--x:25%">25</span><span style="--x:50%">50</span><span style="--x:75%">75</span><span style="--x:100%">100 %</span>
+          </div>
+          <div class="sw-bands" aria-hidden="true">
+            <span class="sw-band" style="--from:60%;--to:85%">Intermedio</span>
+            <span class="sw-band sw-band--adv" style="--from:85%;--to:100%">Avanzado</span>
+          </div>
+          <ul class="sw-list" id="swList"></ul>
+          <div class="sw-tip mono" id="swTip" role="status" hidden></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERÍA AÉREA (celular y tableta): tira horizontal. Las fotos se editan en fotos.js -->
+  <section class="section gallery-section" id="galeria">
+    <div class="container">
+      <div class="section-label mono">// Galería aérea</div>
+      <h2 class="section-title">El territorio<br /><em>desde arriba</em></h2>
+      <p class="section-intro">Fotografías tomadas con dron durante recorridos y levantamientos en campo.</p>
+    </div>
+    <div class="flow flow--horizontal">
+      <div class="flow-track" id="stripTrack"></div>
+    </div>
+  </section>
+
+  <!-- VISOR DE FOTOS -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visor de fotos" hidden>
+    <button class="lb-close" id="lbClose" aria-label="Cerrar">✕</button>
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="Foto anterior">←</button>
+    <figure class="lb-figure">
+      <img id="lbImg" src="" alt="" />
+      <figcaption id="lbCaption" class="mono"></figcaption>
+    </figure>
+    <button class="lb-nav lb-next" id="lbNext" aria-label="Foto siguiente">→</button>
+  </div>
+
+  <!-- PUBLICACIONES -->
+  <section class="section pub-section" id="publicaciones">
+    <div class="container">
+      <div class="section-label mono">// 04 — Investigación y difusión</div>
+      <h2 class="section-title">Publicaciones<br /><em>y artículos</em></h2>
+      <p class="section-intro">Reflexiones y análisis sobre geointeligencia, planificación territorial y el uso de
+        datos espaciales para la toma de decisiones en el espacio público.</p>
+
+      <div class="pub-grid">
+        <a class="pub-card"
+          href="https://anpr.org.mx/analisis-territorial-inteligente-geoportales-como-herramienta-para-la-toma-de-decisiones-en-la-gestion-del-espacio-publico/"
+          target="_blank" rel="noopener">
+          <div class="pub-card-header">
+            <div class="pub-meta">
+              <span class="pub-tag">Geointeligencia</span>
+              <span class="pub-tag">Espacio público</span>
+              <span class="pub-tag">ANPR</span>
+            </div>
+            <div class="pub-year mono">2026</div>
+          </div>
+          <div class="pub-card-body">
+            <div class="pub-source mono">ANPR · Asociación Nacional de Parques y Recreación</div>
+            <h3 class="pub-title">Análisis Territorial Inteligente: Geoportales como herramienta para la toma de
+              decisiones en la gestión del espacio público</h3>
+            <p class="pub-abstract">Exploración del uso de geoportales interactivos como instrumentos de geointeligencia
+              aplicada al diagnóstico, planificación y gestión estratégica del espacio público en contextos urbanos
+              mexicanos.</p>
+          </div>
+          <div class="pub-card-footer">
+            <span class="pub-read mono">Leer artículo →</span>
+            <div class="pub-dot-accent"></div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- CONTACTO: footer que se revela al llegar al final -->
+  <footer class="site-footer" id="contacto">
+    <div class="footer-reveal" id="footerReveal">
+      <div class="container">
+        <div class="footer-top">
+          <div class="section-label mono">// 05 — Contacto</div>
+          <button class="to-top" id="toTop" type="button" aria-label="Volver al inicio">↑</button>
+        </div>
+        <h2 class="footer-cta section-title">Hablemos de tu<br /><em>proyecto</em></h2>
+        <p class="contact-sub">Disponible para desarrollar geovisualizadores, sistemas de seguimiento y evaluación
+          territorial, integración normativa y levantamientos con dron.</p>
+        <div class="footer-actions">
+          <a href="mailto:ia309745@gmail.com" class="btn-pill">Escríbeme <span aria-hidden="true">→</span></a>
+          <a href="CV.pdf" target="_blank" class="btn-pill btn-pill--ghost" download>Descargar CV</a>
+        </div>
+        <div class="contact-links">
+          <a href="mailto:ia309745@gmail.com" class="contact-link">
+            <span class="mono" aria-hidden="true">✉</span> ia309745@gmail.com
+          </a>
+          <a href="https://www.linkedin.com/in/ismael-luna-8bb025260/" target="_blank" rel="noopener" class="contact-link">
+            <span class="mono" aria-hidden="true">in</span> LinkedIn
+          </a>
+          <a href="https://github.com/ia309745-ops" target="_blank" rel="noopener" class="contact-link">
+            <span class="mono" aria-hidden="true">&lt;/&gt;</span> GitHub
+          </a>
+          <a href="https://wa.me/525574955883" target="_blank" rel="noopener" class="contact-link">
+            <span class="mono" aria-hidden="true">✆</span> WhatsApp
+          </a>
+        </div>
+        <div class="footer-bottom">
+          <span class="mono">Ismael Luna © 2026</span>
+          <span class="mono">Urbanista · Geovisualizadores · Evaluación de política pública</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.31/dist/lenis.min.js"
+    integrity="sha384-Gfv1kMCtbNe3yzRcJh/dznZv3jIZVOzOBkjIX1ZBUfwaeHv4sKshMgw4Ag774CNv"
+    crossorigin="anonymous" defer></script>
+  <script src="fotos.js" defer></script>
+  <script src="software.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+
+</html>
